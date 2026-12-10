@@ -203,17 +203,18 @@ const P=[
  [{n:'Sauvage Elixir',b:'Dior',c:'Diseñador',f:'especiado',sh:2,p:300000},{n:'Asad',b:'Lattafa',c:'Árabe',f:'especiado',sh:1,p:50000},80]];
 document.getElementById('pairs').innerHTML=P.map(([o,a,s])=>`<article class="pair"><div class="duo"><div>${bottle(o,96)}<strong>${o.n}</strong>${o.b} · ${money(o.p)}</div><span class="arrow" aria-hidden="true">→</span><div>${bottle(a,96)}<strong>${a.n}</strong>${a.b} · ${money(a.p)}</div></div><div class="bar"><b>${s}%</b><div class="track"><i style="width:${s}%"></i></div></div><div><span class="save">Ahorrás ${Math.round((1-a.p/o.p)*100)}%</span></div></article>`).join('');
 const live=/github\.io$/i.test(location.hostname);
-const ENDPOINT='https://formsubmit.co/ajax/26fc89ef56eb1acca90b616ab95b4b09';
+const ENDPOINT='https://docs.google.com/forms/d/e/1FAIpQLSddXcXokWKamgC6JD70GXEcOI_dWzvr2aqitJkxpOvSoczxlA/formResponse';
 document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{
  e.preventDefault();
  const ok=f.nextElementSibling,btn=f.querySelector('button');
  if(f.querySelector('[name=empresa]').value)return;
  if(!live){ok.textContent='Vista previa: el formulario guarda emails solo en la página publicada.';ok.classList.add('on');return}
  btn.disabled=true;btn.textContent='Anotando…';
- const ac=new AbortController();setTimeout(()=>ac.abort(),25000);
- fetch(ENDPOINT,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:f.querySelector('[name=email]').value,_subject:'Nuevo anotado en la lista de espera de Olfi',_template:'table',_captcha:'false'})})
-  .then(r=>{if(!r.ok)throw 0;f.style.display='none';ok.textContent='¡Listo, ya estás en la lista! Te avisamos apenas Olfi esté disponible.';ok.classList.add('on')})
-  .catch(()=>{btn.disabled=false;btn.textContent='Anotarme gratis';ok.textContent='No pudimos anotarte. Probá de nuevo en un rato.';ok.classList.add('on')});
+ const body=new URLSearchParams({'entry.1435319960':f.querySelector('[name=email]').value});
+ const ac=new AbortController();setTimeout(()=>ac.abort(),20000);
+ fetch(ENDPOINT,{method:'POST',mode:'no-cors',body,signal:ac.signal})
+  .then(()=>{f.style.display='none';ok.textContent='¡Listo, ya estás en la lista! Te avisamos apenas Olfi esté disponible.';ok.classList.add('on')})
+  .catch(()=>{btn.disabled=false;btn.textContent='Anotarme gratis';ok.textContent='No pudimos anotarte. Revisá tu conexión y probá de nuevo.';ok.classList.add('on')});
 }));
 }
 </script>
