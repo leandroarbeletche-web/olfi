@@ -203,7 +203,7 @@ const P=[
  [{n:'Sauvage Elixir',b:'Dior',c:'Diseñador',f:'especiado',sh:2,p:300000},{n:'Asad',b:'Lattafa',c:'Árabe',f:'especiado',sh:1,p:50000},80]];
 document.getElementById('pairs').innerHTML=P.map(([o,a,s])=>`<article class="pair"><div class="duo"><div>${bottle(o,96)}<strong>${o.n}</strong>${o.b} · ${money(o.p)}</div><span class="arrow" aria-hidden="true">→</span><div>${bottle(a,96)}<strong>${a.n}</strong>${a.b} · ${money(a.p)}</div></div><div class="bar"><b>${s}%</b><div class="track"><i style="width:${s}%"></i></div></div><div><span class="save">Ahorrás ${Math.round((1-a.p/o.p)*100)}%</span></div></article>`).join('');
 const live=/github\.io$/i.test(location.hostname);
-const ENDPOINT='https://formsubmit.co/ajax/leandroarbeletche3@gmail.com';
+const ENDPOINT='https://formsubmit.co/ajax/26fc89ef56eb1acca90b616ab95b4b09';
 document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',e=>{
  e.preventDefault();
  const ok=f.nextElementSibling,btn=f.querySelector('button');
