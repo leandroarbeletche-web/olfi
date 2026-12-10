@@ -210,7 +210,8 @@ document.querySelectorAll('[data-form]').forEach(f=>f.addEventListener('submit',
  if(f.querySelector('[name=empresa]').value)return;
  if(!live){ok.textContent='Vista previa: el formulario guarda emails solo en la página publicada.';ok.classList.add('on');return}
  btn.disabled=true;btn.textContent='Anotando…';
- fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:f.querySelector('[name=email]').value,_subject:'Nuevo anotado en la lista de espera de Olfi',_template:'table',_captcha:'false'})})
+ const ac=new AbortController();setTimeout(()=>ac.abort(),25000);
+ fetch(ENDPOINT,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:f.querySelector('[name=email]').value,_subject:'Nuevo anotado en la lista de espera de Olfi',_template:'table',_captcha:'false'})})
   .then(r=>{if(!r.ok)throw 0;f.style.display='none';ok.textContent='¡Listo, ya estás en la lista! Te avisamos apenas Olfi esté disponible.';ok.classList.add('on')})
   .catch(()=>{btn.disabled=false;btn.textContent='Anotarme gratis';ok.textContent='No pudimos anotarte. Probá de nuevo en un rato.';ok.classList.add('on')});
 }));
